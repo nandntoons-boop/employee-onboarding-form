@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Onboarding Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 24px;
+      background: #f4f7fb;
+      color: #1f2937;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 28px;
+    }
+    .sub {
+      color: #6b7280;
+      margin-bottom: 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .full {
+      grid-column: 1 / -1;
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .primary {
+      background: #ff6c00;
+      color: white;
+    }
+    .secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+    .success {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      padding: 12px;
+      border-radius: 12px;
+      margin-top: 16px;
+      display: none;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      overflow: hidden;
+    }
+    th, td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f9fafb;
+    }
+    .load-btn {
+      background: #111827;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Employee Onboarding Form</h1>
+      <div class="sub">Built from your uploaded joiners data. Use this form for Dispatcher/Performer practice.</div>
+
+      <form id="onboardingForm">
+        <div class="grid">
+          <div>
+            <label for="empName">Employee Name</label>
+            <input id="empName" name="empName" type="text" placeholder="Enter employee name" required />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="Enter email address" required />
+          </div>
+          <div>
+            <label for="doj">Date of Joining</label>
+            <input id="doj" name="doj" type="text" placeholder="DD-MM-YYYY" required />
+          </div>
+          <div>
+            <label for="department">Department</label>
+            <select id="department" name="department" required>
+              <option value="">Select department</option>
+              <option value="Finance">Finance</option>
+<option value="HR">HR</option>
+<option value="IT">IT</option>
+            </select>
+          </div>
+          <div>
+            <label for="location">Location</label>
+            <select id="location" name="location" required>
+              <option value="">Select location</option>
+              <option value="Chennai">Chennai</option>
+<option value="Hyderabad">Hyderabad</option>
+<option value="Pune">Pune</option>
+            </select>
+          </div>
+          <div>
+            <label for="manager">Manager</label>
+            <select id="manager" name="manager" required>
+              <option value="">Select manager</option>
+              <option value="Ajay">Ajay</option>
+<option value="David">David</option>
+<option value="Kavya">Kavya</option>
+<option value="Suresh">Suresh</option>
+            </select>
+          </div>
+          <div class="full">
+            <label for="remarks">Remarks</label>
+            <textarea id="remarks" name="remarks" rows="3" placeholder="Optional comments"></textarea>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="primary">Submit Form</button>
+          <button type="button" class="secondary" onclick="document.getElementById('onboardingForm').reset()">Reset</button>
+        </div>
+      </form>
+
+      <div id="result" class="success"></div>
+    </div>
+
+    <div class="card">
+      <h2>Sample Records from Joiners List</h2>
+      <div class="sub">Click Load to auto-fill the form with one of your uploaded records.</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Employee Name</th>
+            <th>Email</th>
+            <th>DOJ</th>
+            <th>Department</th>
+            <th>Location</th>
+            <th>Manager</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+    <tr>
+      <td>Rahul Sharma</td>
+      <td>rahul@test.com</td>
+      <td>01-04-2026</td>
+      <td>IT</td>
+      <td>Hyderabad</td>
+      <td>Suresh</td>
+      <td><button type="button" class="load-btn" onclick='loadSample({"EmpName": "Rahul Sharma", "Email": "rahul@test.com", "DOJ": "01-04-2026", "Department": "IT", "Location": "Hyderabad", "Manager": "Suresh"})'>Load</button></td>
+    </tr>
+    
+
+    <tr>
+      <td>Priya Reddy</td>
+      <td>priyagmail.com</td>
+      <td>02-04-2026</td>
+      <td>HR</td>
+      <td>Chennai</td>
+      <td>Kavya</td>
+      <td><button type="button" class="load-btn" onclick='loadSample({"EmpName": "Priya Reddy", "Email": "priyagmail.com", "DOJ": "02-04-2026", "Department": "HR", "Location": "Chennai", "Manager": "Kavya"})'>Load</button></td>
+    </tr>
+    
+
+    <tr>
+      <td>John Peter</td>
+      <td>john@test.com</td>
+      <td>03-04-2026</td>
+      <td>Finance</td>
+      <td>Pune</td>
+      <td>David</td>
+      <td><button type="button" class="load-btn" onclick='loadSample({"EmpName": "John Peter", "Email": "john@test.com", "DOJ": "03-04-2026", "Department": "Finance", "Location": "Pune", "Manager": "David"})'>Load</button></td>
+    </tr>
+    
+
+    <tr>
+      <td>Meena Das</td>
+      <td>meena@test.com</td>
+      <td>04-04-2026</td>
+      <td></td>
+      <td>Hyderabad</td>
+      <td>Ajay</td>
+      <td><button type="button" class="load-btn" onclick='loadSample({"EmpName": "Meena Das", "Email": "meena@test.com", "DOJ": "04-04-2026", "Department": "", "Location": "Hyderabad", "Manager": "Ajay"})'>Load</button></td>
+    </tr>
+    
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    function loadSample(row) {
+      document.getElementById('empName').value = row.EmpName || '';
+      document.getElementById('email').value = row.Email || '';
+      document.getElementById('doj').value = row.DOJ || '';
+      document.getElementById('department').value = row.Department || '';
+      document.getElementById('location').value = row.Location || '';
+      document.getElementById('manager').value = row.Manager || '';
+      document.getElementById('remarks').value = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('onboardingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const data = {
+        EmpName: document.getElementById('empName').value,
+        Email: document.getElementById('email').value,
+        DOJ: document.getElementById('doj').value,
+        Department: document.getElementById('department').value,
+        Location: document.getElementById('location').value,
+        Manager: document.getElementById('manager').value,
+        Remarks: document.getElementById('remarks').value
+      };
+
+      const result = document.getElementById('result');
+      result.style.display = 'block';
+      result.innerHTML = '<strong>Form submitted successfully.</strong><br><pre style="white-space:pre-wrap;margin:8px 0 0 0;">' + JSON.stringify(data, null, 2) + '</pre>';
+    });
+  </script>
+</body>
+</html>
